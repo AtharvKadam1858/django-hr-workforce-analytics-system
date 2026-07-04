@@ -1,0 +1,5 @@
+django
+pandas
+Faker
+gunicorn
+whitenoise

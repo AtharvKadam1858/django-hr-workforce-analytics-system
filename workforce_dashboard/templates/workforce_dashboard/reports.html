@@ -1,0 +1,26 @@
+{% extends "workforce_dashboard/base.html" %}
+
+{% block content %}
+<h1>HR Workforce Reports</h1>
+
+<a class="button" href="/download-report/">⬇ Download Department HR Report CSV</a>
+
+<table>
+<tr>
+    <th>Department</th>
+    <th>Employees</th>
+    <th>Average Salary</th>
+    <th>Average Performance</th>
+    <th>Average Satisfaction</th>
+</tr>
+{% for row in department_data %}
+<tr>
+<td>{{ row.department }}</td>
+<td>{{ row.employee_count }}</td>
+<td>₹{{ row.avg_salary|floatformat:0 }}</td>
+<td>{{ row.avg_performance|floatformat:2 }}</td>
+<td>{{ row.avg_satisfaction|floatformat:2 }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

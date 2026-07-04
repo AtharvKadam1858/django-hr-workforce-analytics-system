@@ -1,0 +1,58 @@
+{% extends "workforce_dashboard/base.html" %}
+
+{% block content %}
+<h1>HR Workforce Analytics Dashboard</h1>
+
+<div class="kpi-grid">
+    <div class="card">Employees<br><strong>{{ total_employees }}</strong></div>
+    <div class="card">Avg Salary<br><strong>₹{{ avg_salary|floatformat:0 }}</strong></div>
+    <div class="card">Avg Performance<br><strong>{{ avg_performance }}/5</strong></div>
+    <div class="card">Avg Satisfaction<br><strong>{{ avg_satisfaction }}/5</strong></div>
+    <div class="card">Attrition Rate<br><strong>{{ attrition_rate }}%</strong></div>
+</div>
+
+<h2>Department Analysis</h2>
+<table>
+<tr><th>Department</th><th>Employees</th><th>Average Salary</th></tr>
+{% for row in department_data %}
+<tr>
+<td>{{ row.department }}</td>
+<td>{{ row.employee_count }}</td>
+<td>₹{{ row.avg_salary|floatformat:0 }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>City-wise Workforce</h2>
+<table>
+<tr><th>City</th><th>Employees</th></tr>
+{% for row in city_data %}
+<tr>
+<td>{{ row.city }}</td>
+<td>{{ row.employee_count }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Attrition Status</h2>
+<table>
+<tr><th>Attrition</th><th>Employees</th></tr>
+{% for row in attrition_data %}
+<tr>
+<td>{{ row.attrition }}</td>
+<td>{{ row.employee_count }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Promotion Eligibility</h2>
+<table>
+<tr><th>Promotion Eligible</th><th>Employees</th></tr>
+{% for row in promotion_data %}
+<tr>
+<td>{{ row.promotion_eligible }}</td>
+<td>{{ row.employee_count }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
